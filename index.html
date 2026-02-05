@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💖 Valentine?</title>
+    <style>
+        :root {
+            --bg1: #ffb3c7;
+            --bg2: #ffd6e8;
+            --card: #ffffffcc;
+            --text: #2b2b2b;
+            --yes: #ff3b7a;
+            --no: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+            overflow: hidden;
+            color: var(--text);
+        }
+
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .2;
+            filter: blur(0.2px);
+        }
+
+        .card {
+            width: min(520px, 92vw);
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .6);
+            backdrop-filter: blur(8px);
+            border-radius: 22px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, .15);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px) scale(.96);
+            animation: none;
+        }
+
+        @keyframes popIn {
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+            letter-spacing: .2px;
+        }
+
+        p {
+            margin: 0 0 18px;
+            opacity: .85;
+            font-size: 1.05rem;
+        }
+
+        .gif {
+            width: 170px;
+            height: 170px;
+            margin: 10px auto 18px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, .55);
+            border: 1px solid rgba(255, 255, 255, .7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Cute “blob” heart */
+        .blob {
+            width: 90px;
+            height: 90px;
+            background: var(--yes);
+            transform: rotate(45deg);
+            border-radius: 18px;
+            animation: floaty 2.2s ease-in-out infinite;
+            box-shadow: 0 16px 40px rgba(255, 59, 122, .35);
+            position: relative;
+        }
+
+        .blob:before,
+        .blob:after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: var(--yes);
+            border-radius: 50%;
+        }
+
+        .blob:before {
+            left: -45px;
+            top: 0;
+        }
+
+        .blob:after {
+            top: -45px;
+            left: 0;
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(45deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(45deg);
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        button {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+            min-width: 140px;
+        }
+
+        .couplePic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            border: 3px solid rgba(255, 255, 255, .8);
+            box-shadow: 0 16px 40px rgba(255, 59, 122, .25);
+        }
+
+
+        #yesBtn {
+            background: var(--yes);
+            color: white;
+            box-shadow: 0 12px 30px rgba(255, 59, 122, .35);
+            transform: scale(1);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.04);
+        }
+
+        #noBtn {
+            background: #e5e7eb;
+            color: #111827;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, .1);
+        }
+
+        #noBtn:hover {
+            transform: translateY(-1px);
+        }
+
+        .note {
+            margin-top: 14px;
+            font-size: .95rem;
+            opacity: .8;
+            min-height: 1.2em;
+        }
+
+        .meter {
+            margin: 14px auto 6px;
+            width: min(420px, 92%);
+            text-align: left;
+        }
+
+        .meter-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: .95rem;
+            opacity: .9;
+            margin-bottom: 8px;
+        }
+
+        .meter-track {
+            height: 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .6);
+            border: 1px solid rgba(255, 255, 255, .8);
+            overflow: hidden;
+            box-shadow: inset 0 6px 14px rgba(0, 0, 0, .06);
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ff3b7a, #ff7bb0);
+            box-shadow: 0 10px 22px rgba(255, 59, 122, .25);
+            transition: width .35s ease;
+        }
+
+        .musicBtn {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 9999;
+
+            border: none;
+            background: rgba(255, 255, 255, .75);
+            border: 1px solid rgba(255, 255, 255, .95);
+
+            padding: 8px 10px;
+            border-radius: 999px;
+
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+
+            box-shadow: 0 12px 26px rgba(0, 0, 0, .12);
+            transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s ease;
+        }
+
+        .musicBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* Shake animation for wrong answers */
+        .shake {
+            animation: shake .35s ease-in-out;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-8px);
+            }
+
+            50% {
+                transform: translateX(8px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            font-size: 18px;
+            opacity: .95;
+            animation: riseFromPoint 1.7s ease-in forwards;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .18));
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes riseFromPoint {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--s));
+                opacity: 0;
+            }
+        }
+
+        /* Success screen */
+        .success {
+            display: none;
+        }
+
+        .success.show {
+            display: block;
+            animation: popIn .7s cubic-bezier(.2, 1, .2, 1) forwards;
+        }
+
+        .success h2 {
+            margin: 0 0 10px;
+            font-size: 2rem;
+        }
+
+        .success .big {
+            font-size: 1.1rem;
+            margin: 0 0 18px;
+        }
+
+        .successPicWrap {
+            width: min(240px, 70vw);
+            margin: 14px auto 14px;
+            padding: 10px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .65);
+            border: 1px solid rgba(255, 255, 255, .9);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .10);
+            animation: popIn .7s cubic-bezier(.2, 1, .2, 1) forwards;
+        }
+
+        .successPic {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 14px;
+            object-fit: cover;
+        }
+
+
+        .pill {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .65);
+            border: 1px solid rgba(255, 255, 255, .8);
+            font-weight: 700;
+        }
+
+        /* tiny confetti dots */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: .95;
+            pointer-events: none;
+            animation: confettiPop 1.2s ease-out forwards;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes confettiPop {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(360deg) scale(.9);
+                opacity: 0;
+            }
+        }
+
+        .tapfx {
+            position: fixed;
+            left: 0;
+            top: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            opacity: 0.95;
+            animation: tapPop .8s ease-out forwards;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .15));
+        }
+
+        @keyframes tapPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0.7);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, -90%) scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, rgba(255, 214, 232, 0.95), rgba(255, 179, 199, 0.98));
+            overflow: hidden;
+        }
+
+        .intro.show {
+            display: flex;
+        }
+
+        .giftScene {
+            width: min(520px, 92vw);
+            text-align: center;
+            padding: 26px 18px;
+        }
+
+        .giftTitle {
+            font-weight: 900;
+            font-size: clamp(1.4rem, 4.5vw, 2rem);
+            margin-bottom: 18px;
+            color: #2b2b2b;
+            text-shadow: 0 10px 22px rgba(0, 0, 0, .06);
+        }
+
+        .gift {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 18px;
+            position: relative;
+            transform: translateY(6px);
+        }
+
+        .giftBox {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 14px;
+            height: 118px;
+            background: rgba(255, 255, 255, .75);
+            border: 1px solid rgba(255, 255, 255, .95);
+            border-radius: 18px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, .14);
+        }
+
+        .giftLid {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            top: 32px;
+            height: 58px;
+            background: rgba(255, 255, 255, .85);
+            border: 1px solid rgba(255, 255, 255, .98);
+            border-radius: 18px;
+            transform-origin: 50% 100%;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .12);
+        }
+
+        .giftRibbonV {
+            position: absolute;
+            top: 32px;
+            bottom: 14px;
+            left: 50%;
+            width: 16px;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, #ff3b7a, #ff7bb0);
+            border-radius: 999px;
+            filter: drop-shadow(0 8px 14px rgba(255, 59, 122, .25));
+        }
+
+        .giftRibbonH {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            top: 98px;
+            height: 16px;
+            background: linear-gradient(90deg, #ff3b7a, #ff7bb0);
+            border-radius: 999px;
+            filter: drop-shadow(0 8px 14px rgba(255, 59, 122, .25));
+        }
+
+        .giftBow {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            width: 70px;
+            height: 40px;
+            transform: translateX(-50%);
+        }
+
+        .giftBow::before,
+        .giftBow::after {
+            content: "";
+            position: absolute;
+            width: 34px;
+            height: 28px;
+            border-radius: 999px 999px 999px 6px;
+            background: linear-gradient(90deg, #ff3b7a, #ff7bb0);
+            filter: drop-shadow(0 10px 16px rgba(255, 59, 122, .25));
+        }
+
+        .giftBow::before {
+            left: 0;
+            transform: rotate(-12deg);
+        }
+
+        .giftBow::after {
+            right: 0;
+            transform: rotate(12deg) scaleX(-1);
+        }
+
+        .openGiftBtn {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 1rem;
+            cursor: pointer;
+            background: #ff3b7a;
+            color: white;
+            box-shadow: 0 16px 40px rgba(255, 59, 122, .30);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .openGiftBtn:active {
+            transform: scale(0.96);
+        }
+
+        .giftHint {
+            margin-top: 10px;
+            opacity: .8;
+            font-weight: 700;
+        }
+
+        /* Opening animation */
+        .gift.open .giftLid {
+            animation: lidOpen .8s cubic-bezier(.2, 1, .2, 1) forwards;
+        }
+
+        @keyframes lidOpen {
+            0% {
+                transform: rotate(0deg) translateY(0);
+            }
+
+            100% {
+                transform: rotate(-35deg) translate(-16px, -42px);
+            }
+        }
+
+        .intro.fadeOut {
+            animation: introFade .6s ease forwards;
+        }
+
+        @keyframes introFade {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .card.reveal {
+            animation: cardReveal 1.05s cubic-bezier(.2, 1, .2, 1) forwards;
+        }
+
+        @keyframes cardReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(70px) scale(.94);
+                filter: blur(6px);
+            }
+
+            60% {
+                opacity: 1;
+                transform: translateY(-8px) scale(1.02);
+                filter: blur(0px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0px) scale(1);
+            }
+        }
+
+        /* optional: soft glow pulse once */
+        .card.reveal {
+            box-shadow: 0 20px 70px rgba(0, 0, 0, .15), 0 0 0 rgba(255, 59, 122, .0);
+        }
+
+        .card.reveal.glow {
+            animation: cardReveal 1.05s cubic-bezier(.2, 1, .2, 1) forwards, glowPulse 1.2s ease 0.5s 1;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                box-shadow: 0 20px 70px rgba(0, 0, 0, .15), 0 0 0 rgba(255, 59, 122, .0);
+            }
+
+            50% {
+                box-shadow: 0 20px 70px rgba(0, 0, 0, .15), 0 0 48px rgba(255, 59, 122, .35);
+            }
+
+            100% {
+                box-shadow: 0 20px 70px rgba(0, 0, 0, .15), 0 0 0 rgba(255, 59, 122, .0);
+            }
+        }
+
+        /* Typing cursor (for title + subtitle) */
+        #title,
+        #subtitle {
+            min-height: 1.4em;
+        }
+
+        .typing::after {
+            content: "▍";
+            display: inline-block;
+            margin-left: 4px;
+            animation: blink .85s steps(1) infinite;
+            opacity: .8;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .photoPulse {
+            animation: heartbeat 1.35s ease-in-out infinite;
+            box-shadow: 0 16px 40px rgba(255, 59, 122, .22);
+            border-radius: 50%;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 16px 40px rgba(255, 59, 122, .18);
+            }
+
+            18% {
+                transform: scale(1.03);
+                box-shadow: 0 18px 52px rgba(255, 59, 122, .28);
+            }
+
+            32% {
+                transform: scale(1);
+                box-shadow: 0 16px 40px rgba(255, 59, 122, .18);
+            }
+
+            48% {
+                transform: scale(1.02);
+                box-shadow: 0 18px 52px rgba(255, 59, 122, .26);
+            }
+
+            62% {
+                transform: scale(1);
+                box-shadow: 0 16px 40px rgba(255, 59, 122, .18);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 16px 40px rgba(255, 59, 122, .18);
+            }
+        }
+
+        /* Respect accessibility (optional but good) */
+        @media (prefers-reduced-motion: reduce) {
+            .photoPulse {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="intro" class="intro show" aria-label="Gift intro screen">
+        <div class="giftScene">
+            <div class="giftTitle">A little gift for you 💝</div>
+
+            <div class="gift" id="gift">
+                <div class="giftLid"></div>
+                <div class="giftBox"></div>
+                <div class="giftRibbonV"></div>
+                <div class="giftRibbonH"></div>
+                <div class="giftBow"></div>
+            </div>
+
+            <button id="openGiftBtn" class="openGiftBtn" type="button">Open 🎁</button>
+            <div class="giftHint">tap to open</div>
+        </div>
+    </div>
+
+    <svg class="bg-hearts" viewBox="0 0 800 600" preserveAspectRatio="none">
+        <defs>
+            <pattern id="p" width="120" height="120" patternUnits="userSpaceOnUse">
+                <path d="M60 86
+                 C32 62 20 48 20 34
+                 C20 18 32 8 46 8
+                 C54 8 58 10 60 14
+                 C62 10 66 8 74 8
+                 C88 8 100 18 100 34
+                 C100 48 88 62 60 86 Z" fill="white" opacity="0.7" />
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#p)" />
+    </svg>
+
+    <div class="card" id="card">
+
+        <div id="main">
+            <h1 id="title"></h1>
+            <p id="subtitle"></p>
+
+            <div class="gif photoPulse" aria-hidden="true">
+                <img class="couplePic" src="couple2.jpg" alt="Us 💖">
+            </div>
+
+            <div class="buttons">
+                <button id="yesBtn">YES 💖</button>
+                <button id="noBtn">No 🙄</button>
+            </div>
+
+            <div class="meter" aria-label="Resistance meter">
+                <div class="meter-top">
+                    <span id="meterLabel">Resistance Meter</span>
+                    <span id="meterPct">0%</span>
+                </div>
+                <div class="meter-track">
+                    <div class="meter-fill" id="meterFill"></div>
+                </div>
+            </div>
+
+            <div class="note" id="note"></div>
+        </div>
+
+        <div class="success" id="success">
+            <h2>YESSSSSSSSS!!! 🥳💖</h2>
+            <p class="big">You made me a happy man😌</p>
+            <div class="successPicWrap">
+                <img class="successPic" src="couple.jpg" alt="Us 💖">
+            </div>
+            <div class="pill" id="finalMsg">Tell me: “I said YES” 💌</div>
+        </div>
+    </div>
+
+    <button id="musicBtn" class="musicBtn" type="button">🎵 Play</button>
+
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="DAISIES.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ====== Customize these ======
+        const herName = ""; // e.g. "Alya"
+        const yourName = ""; // optional
+        const finalLine = "I love you babygirl 💌";
+        // =============================
+
+        const title = document.getElementById("title");
+        const subtitle = document.getElementById("subtitle");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const note = document.getElementById("note");
+        const main = document.getElementById("main");
+        const success = document.getElementById("success");
+        const finalMsg = document.getElementById("finalMsg");
+        const meterFill = document.getElementById("meterFill");
+        const meterLabel = document.getElementById("meterLabel");
+        const meterPct = document.getElementById("meterPct");
+        const bgMusic = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        const photoWrap = document.querySelector(".gif");
+
+        // ===== Gift Intro Logic =====
+        const intro = document.getElementById("intro");
+        const gift = document.getElementById("gift");
+        const openGiftBtn = document.getElementById("openGiftBtn");
+
+        // Hide the main card until gift is opened
+        const card = document.getElementById("card");
+        card.style.visibility = "hidden";
+
+        openGiftBtn.addEventListener("click", () => {
+            startMusic();
+            gift.classList.add("open");
+            openGiftBtn.disabled = true;
+            openGiftBtn.textContent = "Opening… ✨";
+
+            // burst some hearts/sparkles using your existing effects
+            spawnHeartsFrom(gift, 12);
+            confettiBurstFrom(gift, 18);
+
+            setTimeout(async () => {
+                card.style.visibility = "visible";
+                card.classList.add("reveal", "glow");
+                intro.classList.add("fadeOut");
+
+                const name = herName.trim() ? `${herName}, ` : "";
+                await typeText(title, `${name}Will you be my Valentine? 💘`, 32);
+                await typeText(subtitle, "Click carefully… there is a correct answer 😌", 22);
+            }, 950);
+            setTimeout(() => {
+                intro.style.display = "none";
+            }, 1600);
+        });
+
+        let musicOn = false;
+
+        async function startMusic() {
+            try {
+                await bgMusic.play();          // works only after user interaction on phones
+                musicOn = true;
+                musicBtn.textContent = "🔊 Music";
+            } catch (err) {
+                musicOn = false;
+                musicBtn.textContent = "▶️ Play";
+            }
+        }
+
+        function stopMusic() {
+            bgMusic.pause();
+            musicOn = false;
+            musicBtn.textContent = "🔇 Music";
+        }
+
+        musicBtn.addEventListener("click", async () => {
+            if (!musicOn) await startMusic();
+            else stopMusic();
+        });
+        window.addEventListener("load", async () => {
+            if (!musicOn) await startMusic();
+        });
+
+        if (herName.trim()) title.textContent = `${herName}, will you be my Valentine? 💘`;
+        finalMsg.textContent = finalLine;
+
+        const noTexts = [
+            "Are you sure? 🤨",
+            "Wrong answer 😤",
+            "Try again 😌",
+            "Nope. Not accepted 🚫",
+            "Ur pushing it 🥺",
+            "I will kill ur family 🔪",
+            "Stop playing 😭",
+            "Fuck u nigga say yes 😡",
+            "That's it. ADI 😤",
+            "NIGGA press YES 😌💖"
+        ];
+
+        let noCount = 0;
+        let yesScale = 1;
+        let meter = 0; // 0 to 100
+
+        function updateMeter() {
+            meter = Math.min(100, meter);
+            meterFill.style.width = meter + "%";
+            meterPct.textContent = meter + "%";
+
+            if (meter < 25) meterLabel.textContent = "Resistance Meter";
+            else if (meter < 50) meterLabel.textContent = "Resistance: weakening 😌";
+            else if (meter < 75) meterLabel.textContent = "Okay… you’re folding 🥺";
+            else if (meter < 100) meterLabel.textContent = "JUST SAY YES 💖";
+            else meterLabel.textContent = "Pretty Please Just Say YES 💗 ";
+        }
+        updateMeter();
+
+        function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+
+        async function typeText(el, text, speed = 35) {
+            el.classList.add("typing");
+            el.textContent = "";
+
+            for (let i = 0; i < text.length; i++) {
+                el.textContent += text[i];
+                await sleep(speed);
+            }
+
+            await sleep(450);
+            el.classList.remove("typing");
+        }
+        function getCenter(el) {
+            const r = el.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        }
+
+        function spawnHeartsAt(x, y, count = 8) {
+            const hearts = ["💖", "💘", "💗", "💕", "💓", "💞", "❤️"];
+            for (let i = 0; i < count; i++) {
+                const h = document.createElement("div");
+                h.className = "heart";
+                h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+                // spread mostly upward from the photo
+                const dx = (Math.random() * 140 - 70).toFixed(0) + "px";
+                const dy = (-Math.random() * 260 - 40).toFixed(0) + "px"; // negative = up
+                const s = (Math.random() * 1.1 + 0.7).toFixed(2);
+
+                h.style.setProperty("--dx", dx);
+                h.style.setProperty("--dy", dy);
+                h.style.setProperty("--s", s);
+
+                h.style.left = x + "px";
+                h.style.top = y + "px";
+                h.style.animationDuration = (Math.random() * 0.6 + 1.2) + "s";
+
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 2200);
+            }
+        }
+
+        function spawnHeartsFrom(el, count = 8) {
+            const { x, y } = getCenter(el);
+            spawnHeartsAt(x, y, count);
+        }
+
+
+        function confettiBurstAt(x, y, amount = 22) {
+            for (let i = 0; i < amount; i++) {
+                const c = document.createElement("div");
+                c.className = "confetti";
+
+                c.style.left = x + "px";
+                c.style.top = y + "px";
+                c.style.background = `hsl(${Math.floor(Math.random() * 360)}, 90%, 60%)`;
+
+                // pop outward (up + sideways)
+                const dx = (Math.random() * 260 - 130).toFixed(0) + "px";
+                const dy = (-Math.random() * 260 - 30).toFixed(0) + "px";
+
+                c.style.setProperty("--dx", dx);
+                c.style.setProperty("--dy", dy);
+                c.style.animationDuration = (Math.random() * 0.5 + 0.9) + "s";
+
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 1700);
+            }
+        }
+
+        function confettiBurstFrom(el, amount = 22) {
+            const { x, y } = getCenter(el);
+            confettiBurstAt(x, y, amount);
+        }
+
+        noBtn.addEventListener("click", () => {
+            // make YES bigger each time
+            noCount++;
+            meter += 12; // change this number if you want slower/faster filling
+            updateMeter();
+            yesScale = Math.min(yesScale + 0.18, 2.6);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // change NO text + shake
+            const msg = noTexts[Math.min(noCount - 1, noTexts.length - 1)];
+            noBtn.textContent = msg;
+            noBtn.classList.remove("shake");
+            void noBtn.offsetWidth; // reflow to restart animation
+            noBtn.classList.add("shake");
+
+            // small hint text
+            note.textContent = "Hint: There is only one correct answer 😌";
+            spawnHeartsFrom(photoWrap, 8);
+
+            // If it's getting too big, make NO a bit smaller
+            if (noCount >= 6) {
+                noBtn.style.transform = "scale(0.9)";
+            }
+            if (noCount >= 9) {
+                noBtn.style.transform = "scale(0.85)";
+            }
+        });
+
+        function tapFX(x, y) {
+            const el = document.createElement("div");
+            el.className = "tapfx";
+            const arr = ["✨", "💫", "💖", "💕", "💘", "⭐"];
+            el.textContent = arr[Math.floor(Math.random() * arr.length)];
+            el.style.left = x + "px";
+            el.style.top = y + "px";
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 900);
+        }
+
+        // Tap anywhere = cute sparkles
+        document.addEventListener("pointerdown", (e) => {
+            tapFX(e.clientX, e.clientY);
+        });
+
+        yesBtn.addEventListener("click", () => {
+            meter = 100;
+            updateMeter();
+            spawnHeartsFrom(photoWrap, 18);
+            confettiBurstFrom(photoWrap, 40);
+            main.style.display = "none";
+            success.classList.add("show");
+            if (yourName.trim()) finalMsg.textContent = `Text ${yourName}: “YES 💖”`;
+        });
+
+        // first little sprinkle
+        setTimeout(() => spawnHeartsFrom(gift, 5), 500);
+
+        document.addEventListener("pointerdown", async () => {
+            if (!musicOn) await startMusic();
+        }, { once: true });
+
+    </script>
+</body>
+
+</html>
